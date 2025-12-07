@@ -115,6 +115,26 @@ echo "[i] Thumbnails: ${NAME}_thumb_01.jpg, _02.jpg, _03.jpg"
 # Archive original
 mv "$INPUT" "$ARCHIVE_DIR/$BASENAME" || rm -f "$INPUT"
 
-echo "[i] Done. Output -> $FINAL"
+#Step F: Review Stage - decide destination based on upload flag
+REVIEW_DIR="${REVIEW_DIR:-/review}"
+UPLOAD_QUEUE_DIR="${UPLOAD_QUEUE_DIR:-/upload_queue}"
+mkdir -p "$REVIEW_DIR" "$UPLOAD_QUEUE_DIR"
+
+# Check if uploader is enabled via environment variable
+ENABLE_YOUTUBE_UPLOAD="${ENABLE_YOUTUBE_UPLOAD:-false}"
+DANGEROUS_AUTOMATION="${DANGEROUS_AUTOMATION_I_UNDERSTAND:-false}"
+
+if [ "$ENABLE_YOUTUBE_UPLOAD" = "true" ] && [ "$DANGEROUS_AUTOMATION" = "true" ]; then
+  # Move to upload queue
+  mv "$FINAL" "$UPLOAD_QUEUE_DIR/"
+  echo "[i] Moved to upload queue: $UPLOAD_QUEUE_DIR"
+else
+  # Move to review folder (default safe behavior)
+  mv "$FINAL" "$REVIEW_DIR/"
+  echo "[i] Moved to review: $REVIEW_DIR"
+  echo "[i] Use tools/approve_for_upload.py to approve for upload"
+fi
+
 echo "[i] Hook: '$HOOK_TEXT' (use as YouTube title!)"
 rm -rf "$TMPDIR"
+
