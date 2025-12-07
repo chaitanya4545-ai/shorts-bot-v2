@@ -48,7 +48,10 @@ class MetadataTracker:
             "youtube_id": None,                        # Set when uploaded
             "youtube_url": None,
             "copyright_status": "verified",            # verified/pending/unknown
-            "permission_proof": "dm_screenshot.png"    # Optional
+            "permission_proof": "dm_screenshot.png",   # Optional
+            "quality_score": 8.5,                      # Optional: 0-10 quality score
+            "quality_flags": ["low_motion"],           # Optional: quality issues
+            "quality_recommendation": "GOOD"           # Optional: GOOD/FAIR/POOR
         }
         """
         

@@ -35,6 +35,22 @@ TRIM_DURATION="$ACTUAL_DURATION"
 
 HOOK_TEXT="$($HOOK_SCRIPT "$NAME" 2>/dev/null || echo "YOU WON'T BELIEVE THIS")"
 
+# Optional: Quality Pre-flight Check
+ENABLE_QUALITY_CHECK="${ENABLE_QUALITY_CHECK:-false}"
+QUALITY_CHECKER="/app/quality_checker.py"
+
+if [ "$ENABLE_QUALITY_CHECK" = "true" ] && [ -f "$QUALITY_CHECKER" ]; then
+  echo "[i] Running quality pre-flight check..."
+  QUALITY_REPORT=$(python3 "$QUALITY_CHECKER" "$INPUT" 2>/dev/null || echo '{"quality_score": 5, "quality_flags": [], "quality_recommendation": "Unknown"}')
+  
+  # Extract quality data (basic parsing)
+  QUALITY_SCORE=$(echo "$QUALITY_REPORT" | grep -o '"quality_score": [0-9.]*' | grep -o '[0-9.]*' | head -1)
+  echo "[i] Quality Score: ${QUALITY_SCORE}/10"
+  
+  # We don't reject - just log for later review
+  # User can check metadata for flagged videos
+fi
+
 STEP1="$TMPDIR/step1.mp4"
 STEP2="$TMPDIR/step2.mp4"
 HEAD="$TMPDIR/head.mp4"
