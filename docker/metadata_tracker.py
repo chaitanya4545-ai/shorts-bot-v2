@@ -51,7 +51,13 @@ class MetadataTracker:
             "permission_proof": "dm_screenshot.png",   # Optional
             "quality_score": 8.5,                      # Optional: 0-10 quality score
             "quality_flags": ["low_motion"],           # Optional: quality issues
-            "quality_recommendation": "GOOD"           # Optional: GOOD/FAIR/POOR
+            "quality_recommendation": "GOOD",          # Optional: GOOD/FAIR/POOR
+            "youtube_stats": {                         # Analytics seed (manual update)
+                "views": None,
+                "ctr": None,
+                "avg_view_duration_seconds": None,
+                "manually_updated_at": None
+            }
         }
         """
         

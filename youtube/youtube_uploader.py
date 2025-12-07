@@ -14,6 +14,10 @@ import json
 # OAuth 2.0 scopes
 SCOPES = ['https://www.googleapis.com/auth/youtube.upload']
 
+# SAFETY HARDCAP: Maximum uploads allowed per hour
+# Even if user sets higher in .env, we cap here to prevent disasters
+MAX_UPLOADS_PER_HOUR_HARDCAP = 10  # Absolute maximum
+
 class YouTubeUploader:
     def __init__(self, credentials_file='credentials.json', token_file='token.pickle'):
         """Initialize YouTube API client"""

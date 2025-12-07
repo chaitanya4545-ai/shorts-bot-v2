@@ -1,51 +1,72 @@
-# YouTube Shorts Factory — Stable Windows Edition (v2.2)
+# YouTube Shorts Factory
 
-**A creator tool for turning short clips into upload-ready YouTube Shorts.**
+**A safe-by-default YouTube Shorts pipeline for Windows creators using Reddit content.**
 
-Designed for Windows + Docker Desktop (16GB RAM laptop). NOT an enterprise-grade SaaS.  
-**Defaults are conservative and safe**: uploads & cloud sync are OFF by default.
+Designed for Windows + Docker Desktop (16GB RAM laptop). NOT an enterprise SaaS.  
+**All dangerous features are OFF by default.**
 
 ---
 
-## ⚠️ Critical Safety Notice
+## ⚠️ CRITICAL: Copyright & Legal Responsibility
+
+**🚨 THIS TOOL DOES NOT MAKE STOLEN CONTENT SAFE 🚨**
+
+- **YOU** are responsible for copyright compliance
+- **YOU** will get strikes if you upload copyrighted content
+- **YOU** can lose your channel permanently (3 strikes = ban)
+- **Lying to permission prompts does NOT protect you**
+
+**If you process stolen TikToks, Instagram Reels, or YouTube clips without permission:**
+- ❌ You WILL get copyright strikes
+- ❌ This tool cannot help you
+- ❌ Your channel WILL be terminated
+
+**Only process content you have rights to!**  
+See [Legal Guide](docs/legal.md) before processing ANYTHING.
+
+---
+
+## 🚀 First-Time Setup (Everyone Reads This)
+
+**If you only do these 5 steps, you're fine:**
+
+```bash
+# 1. Install Docker Desktop
+# Download: https://docker.com/products/docker-desktop
+# Settings → Resources: 6 CPUs, 12GB RAM
+
+# 2. Clone & Configure
+git clone https://github.com/chaitanya4545-ai/shorts-bot-v2.git
+cd shorts-bot-v2
+copy .env.example .env
+# ⚠️ DON'T touch DANGEROUS_AUTOMATION or ENABLE_YOUTUBE_UPLOAD
+
+# 3. Start System
+docker-compose -f docker-compose-realistic.yml up -d
+
+# 4. Test with Reddit Content (GET PERMISSION!)
+python tools/reddit_fetcher.py https://reddit.com/r/.../post
+# Follow prompts, confirm permission obtained
+
+# 5. Review & Upload Manually
+# Check: D:\shorts-factory\review\
+# Pick 1-2 best videos
+# Upload manually via YouTube Studio
+
+# Done! You don't need anything else to start.
+```
+
+**Dashboard**: http://localhost:5000
+
+---
+
+## ⚠️ Safety Features (Double-Confirm Required)
 
 **To enable uploads or S3 sync:**
 1. Set `DANGEROUS_AUTOMATION_I_UNDERSTAND=true` (conscious decision)
 2. Set `ENABLE_YOUTUBE_UPLOAD=true` or `ENABLE_S3_SYNC=true`
 
-This double-confirm prevents accidental mass uploads or credential leaks.
-
----
-
-## 🚀 Quick Start (5 Steps)
-
-```bash
-# 1. Install Docker Desktop
-# Download from: https://docker.com/products/docker-desktop
-# Configure: 6 CPUs, 10-12GB RAM
-
-# 2. Clone Repository
-git clone https://github.com/chaitanya4545-ai/shorts-bot-v2.git
-cd shorts-bot-v2
-
-# 3. Create Folders
-mkdir D:\shorts-factory\inbox
-mkdir D:\shorts-factory\review
-mkdir D:\shorts-factory\metadata
-mkdir D:\shorts-factory\permissions
-
-# 4. Configure
-copy .env.example .env
-notepad .env   # Verify safety flags
-
-# 5. Start
-docker-compose -f docker-compose-realistic.yml build
-docker-compose -f docker-compose-realistic.yml up -d
-```
-
-**Drop test video**: `copy test.mp4 D:\shorts-factory\inbox\`  
-**Check output**: `dir D:\shorts-factory\review\`  
-**Dashboard**: http://localhost:5000
+This prevents accidental mass uploads.
 
 ---
 

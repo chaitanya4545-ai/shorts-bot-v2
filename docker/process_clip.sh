@@ -140,6 +140,14 @@ mkdir -p "$REVIEW_DIR" "$UPLOAD_QUEUE_DIR"
 ENABLE_YOUTUBE_UPLOAD="${ENABLE_YOUTUBE_UPLOAD:-false}"
 DANGEROUS_AUTOMATION="${DANGEROUS_AUTOMATION_I_UNDERSTAND:-false}"
 
+# Add quality score to filename if available
+if [ -n "$QUALITY_SCORE" ]; then
+  # Prefix with quality score for visual sorting
+  FINAL_WITH_QUALITY="${FINAL%/*}/q${QUALITY_SCORE}_${FINAL##*/}"
+  mv "$FINAL" "$FINAL_WITH_QUALITY"
+  FINAL="$FINAL_WITH_QUALITY"
+fi
+
 if [ "$ENABLE_YOUTUBE_UPLOAD" = "true" ] && [ "$DANGEROUS_AUTOMATION" = "true" ]; then
   # Move to upload queue
   mv "$FINAL" "$UPLOAD_QUEUE_DIR/"
