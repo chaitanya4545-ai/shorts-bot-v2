@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  processor:
+    image: shorts-processor:latest
+    container_name: shorts-processor
+    restart: unless-stopped
+    volumes:
+      - D:\shorts-factory\inbox:/inbox
+      - D:\shorts-factory\processed:/out
+      - D:\shorts-factory\archive:/archive
+      - D:\shorts-factory\thumbnails:/thumbnails
+    environment:
+      - OUTDIR=/out
+      - ARCHIVE_DIR=/archive
+      - INBOX_DIR=/inbox
+      - THUMB_DIR=/thumbnails
+
+  dashboard:
+    build: ./dashboard
+    container_name: shorts-dashboard
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    volumes:
+      - D:\shorts-factory\inbox:/inbox:ro
+      - D:\shorts-factory\processed:/out:ro
+      - D:\shorts-factory\archive:/archive:ro
+      - D:\shorts-factory\thumbnails:/thumbnails:ro
+    environment:
+      - OUTDIR=/out
+      - ARCHIVE_DIR=/archive
+      - INBOX_DIR=/inbox
+      - THUMB_DIR=/thumbnails
+    depends_on:
+      - processor

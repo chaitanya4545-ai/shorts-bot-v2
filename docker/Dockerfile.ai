@@ -1,0 +1,51 @@
+FROM python:3.11-slim
+
+# Install system dependencies
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+    ffmpeg \
+    fonts-dejavu-core \
+    redis-tools \
+    git && \
+    rm -rf /var/lib/apt/lists/*
+
+# Install Python packages
+RUN pip install --no-cache-dir \
+    boto3 \
+    openai-whisper \
+    torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+
+WORKDIR /app
+
+# Copy all files
+COPY generate_hook.py process_clip_ai.sh watcher_queue.sh ./
+COPY ../ai/ai_hooks.py ./
+
+# Make scripts executable
+RUN chmod +x /app/process_clip_ai.sh /app/watcher_queue.sh && \
+    chmod +x /app/generate_hook.py
+
+# Pre-download Whisper model (saves time later)
+RUN python3 - <<EOF
+import whisper
+print("Downloading Whisper base model...")
+whisper.load_model("base")
+print("Model cached!")
+EOF
+
+# Create mount points
+RUN mkdir -p /inbox /out /archive /thumbnails
+
+# Environment variables
+ENV OUTDIR=/out
+ENV ARCHIVE_DIR=/archive
+ENV INBOX_DIR=/inbox
+ENV THUMB_DIR=/thumbnails
+ENV REDIS_HOST=redis
+ENV REDIS_PORT=6379
+ENV ENABLE_S3_SYNC=false
+ENV ENABLE_AI_HOOKS=true
+ENV WHISPER_MODEL=base
+
+# Entry point
+CMD ["/app/watcher_queue.sh"]

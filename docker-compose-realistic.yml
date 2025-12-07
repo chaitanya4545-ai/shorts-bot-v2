@@ -1,0 +1,87 @@
+version: '3.8'
+
+services:
+  # Redis - lightweight job queue
+  redis:
+    image: redis:7-alpine
+    container_name: shorts-redis
+    restart: unless-stopped
+    command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru
+    networks:
+      - shorts-net
+
+  # Main FFmpeg processor (scale to max 2 on your laptop)
+  processor:
+    build:
+      context: ./docker
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - INBOX_DIR=/inbox
+      - OUTDIR=/out
+      - ARCHIVE_DIR=/archive
+      - THUMB_DIR=/thumbnails
+      # DEFAULTS (lightweight mode)
+      - ENABLE_AI_HOOKS=false
+      - ENABLE_S3_SYNC=false
+      - ENABLE_YOUTUBE_UPLOAD=false
+    volumes:
+      - D:\shorts-factory\inbox:/inbox
+      - D:\shorts-factory\processed:/out
+      - D:\shorts-factory\archive:/archive
+      - D:\shorts-factory\thumbnails:/thumbnails
+      - D:\shorts-factory\logs:/logs
+    depends_on:
+      - redis
+    networks:
+      - shorts-net
+    # Resource limits (prevent CPU hogging)
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+
+  # Dashboard (lightweight monitoring)
+  dashboard:
+    build: ./dashboard
+    container_name: shorts-dashboard
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - REDIS_HOST=redis
+      - INBOX_DIR=/inbox
+      - OUTDIR=/out
+      - ARCHIVE_DIR=/archive
+      - THUMB_DIR=/thumbnails
+    volumes:
+      - D:\shorts-factory\inbox:/inbox:ro
+      - D:\shorts-factory\processed:/out:ro
+      - D:\shorts-factory\archive:/archive:ro
+      - D:\shorts-factory\thumbnails:/thumbnails:ro
+      - D:\shorts-factory\logs:/logs:ro
+    depends_on:
+      - redis
+    networks:
+      - shorts-net
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+
+networks:
+  shorts-net:
+    driver: bridge
+
+# USAGE:
+# Normal mode (2 FFmpeg workers, no AI):
+#   docker-compose up -d --scale processor=2
+#
+# Light mode (1 worker for testing):
+#   docker-compose up -d
+#
+# NEVER run more than 2 processors on your 16GB Windows laptop!

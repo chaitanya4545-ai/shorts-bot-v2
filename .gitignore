@@ -1,0 +1,94 @@
+# Video files
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.MP4
+*.MOV
+
+# Audio files
+*.mp3
+*.wav
+
+# Image files (except documentation)
+*.jpg
+*.jpeg
+*.png
+*.gif
+
+# Processed/temporary folders
+processed/
+archive/
+thumbnails/
+metadata/
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# YouTube OAuth
+youtube/credentials.json
+youtube/token.pickle
+*_youtube.json
+
+# S3 credentials
+.aws/
+*.pem
+
+# Docker
+.dockerignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node (if used)
+node_modules/
+npm-debug.log*
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+# Test coverage
+.coverage
+htmlcov/
+
+# Permissions tracking (contains sensitive info)
+permissions/
+
+# Backup files
+*.bak
+*.old
+*.backup
