@@ -1,153 +1,163 @@
-# YouTube Shorts Factory — Stable Windows Edition (v2.1)
+# YouTube Shorts Factory — Stable Windows Edition (v2.2)
 
-This repo is a **creator tool** for turning short clips into upload-ready YouTube Shorts.  
+**A creator tool for turning short clips into upload-ready YouTube Shorts.**
+
 Designed for Windows + Docker Desktop (16GB RAM laptop). NOT an enterprise-grade SaaS.  
 **Defaults are conservative and safe**: uploads & cloud sync are OFF by default.
 
-See `/docs/` for full technical documentation and benchmarks.
-
 ---
 
-## ⚠️ Important Safety Notice
+## ⚠️ Critical Safety Notice
 
-**To enable uploads or S3 sync you must set `DANGEROUS_AUTOMATION_I_UNDERSTAND=true` AND then `ENABLE_YOUTUBE_UPLOAD=true` or `ENABLE_S3_SYNC=true`.**
+**To enable uploads or S3 sync:**
+1. Set `DANGEROUS_AUTOMATION_I_UNDERSTAND=true` (conscious decision)
+2. Set `ENABLE_YOUTUBE_UPLOAD=true` or `ENABLE_S3_SYNC=true`
 
 This double-confirm prevents accidental mass uploads or credential leaks.
 
 ---
 
-## 🚀 Quick Start
-
-### Prerequisites
-- Windows 10/11
-- Docker Desktop (configure: 6 CPUs, 10-12GB RAM)
-- Git
-
-### Installation
+## 🚀 Quick Start (5 Steps)
 
 ```bash
-# 1. Clone
+# 1. Install Docker Desktop
+# Download from: https://docker.com/products/docker-desktop
+# Configure: 6 CPUs, 10-12GB RAM
+
+# 2. Clone Repository
 git clone https://github.com/chaitanya4545-ai/shorts-bot-v2.git
 cd shorts-bot-v2
 
-# 2. Create folders
+# 3. Create Folders
 mkdir D:\shorts-factory\inbox
-mkdir D:\shorts-factory\processed
 mkdir D:\shorts-factory\review
 mkdir D:\shorts-factory\metadata
+mkdir D:\shorts-factory\permissions
 
-# 3. Configure
+# 4. Configure
 copy .env.example .env
-notepad .env   # Edit settings
+notepad .env   # Verify safety flags
 
-# 4. Build and start
+# 5. Start
 docker-compose -f docker-compose-realistic.yml build
 docker-compose -f docker-compose-realistic.yml up -d
-
-# 5. Drop a test video
-copy test.mp4 D:\shorts-factory\inbox\
-
-# 6. Check output
-dir D:\shorts-factory\review\
 ```
 
+**Drop test video**: `copy test.mp4 D:\shorts-factory\inbox\`  
+**Check output**: `dir D:\shorts-factory\review\`  
 **Dashboard**: http://localhost:5000
 
 ---
 
-## 📋 Creator Mode (Recommended Daily Workflow)
+## ✨ What It Does
 
-See [Creator Mode Guide](docs/creator_mode.md) for the recommended routine:
+### Core Features
+- ✅ **9:16 Conversion** - Perfect vertical format
+- ✅ **Smart Thumbnails** - OpenCV scene analysis (3 options)
+- ✅ **Viral Hooks** - 100+ patterns across 20+ categories
+- ✅ **Audio Normalization** - -16 LUFS broadcast standard
+- ✅ **Loop Effect** - Seamless replay for retention
 
-1. **Morning**: Drop 20-50 clips in `inbox/` (FAST mode, no AI)
-2. **Process**: Videos auto-process to `review/` folder
-3. **Review**: Watch outputs, select best 5-10
-4. **Optional AI**: Enable captions for selected videos
-5. **Approve**: `python tools/approve_for_upload.py video.mp4`
-6. **Upload**: Start uploader (keeps unlisted for 24-48h)
+### Safety & Compliance
+- ✅ **Permission Tracking** - Reddit fetcher with audit logs
+- ✅ **Review Workflow** - Manual approval before upload
+- ✅ **Quality Checks** - Flag bad videos (optional)
+- ✅ **Weekly Audits** - Compliance reminders
+
+### Optional Features (OFF by default)
+- ⚙️ **AI Captions** - Whisper transcription
+- ⚙️ **YouTube Upload** - Auto-publish (double-locked)
+- ⚙️ **S3 Backup** - Cloud storage
 
 ---
 
-## 📊 Features
+## 📋 Daily Workflow
 
-### Core Processing
-- ✅ 9:16 aspect ratio conversion
-- ✅ Scene-aware thumbnails (OpenCV)
-- ✅ 100+ viral hook patterns
-- ✅ Audio normalization (-16 LUFS)
-- ✅ Seamless loop effect
+```bash
+# 1. Morning - Collect & Process (15-30 min)
+copy D:\content\*.mp4 D:\shorts-factory\inbox\
+# System auto-processes → review/
 
-### Safety & Compliance
-- ✅ **Permission tracking** (Reddit fetcher with logs)
-- ✅ **Review stage** (manual approval before upload)
-- ✅ **Safety locks** (DANGEROUS_AUTOMATION flag)
-- ✅ **Honest benchmarks** (test on YOUR hardware)
+# 2. Mid-Day - Review & Select (30-60 min)
+dir D:\shorts-factory\review\
+# Watch videos, select best 5-10
 
-### Optional Features
-- ⚙️ AI captions (Whisper - disabled by default)
-- ⚙️ YouTube auto-upload (locked by default)
-- ⚙️ S3 cloud backup (disabled by default)
+# 3. Evening - Approve (15-30 min)
+python tools/approve_for_upload.py video001_shorts.mp4
+python tools/approve_for_upload.py video005_shorts.mp4
+
+# 4. Weekly - Audit (10 min)
+python tools/list_reddit_sources.py
+python tools/list_flagged.py --stats
+```
+
+**See**: [Creator Mode Guide](docs/creator_mode.md) for detailed workflow
 
 ---
 
 ## 🛠️ Tools
 
-### Download from Reddit (with permission tracking)
 ```bash
-python tools/reddit_fetcher.py https://reddit.com/r/.../video_post
-# Downloads video + requires permission confirmation
-```
+# Download from Reddit (with permission tracking)
+python tools/reddit_fetcher.py https://reddit.com/r/.../post
 
-### Approve for Upload
-```bash
-python tools/approve_for_upload.py video_shorts.mp4
-# Moves from review/ to upload_queue/
-```
+# Weekly audit (legal compliance)
+python tools/list_reddit_sources.py
 
-### Run Benchmarks
-```bash
+# Quality flagged videos
+python tools/list_flagged.py
+
+# Benchmark your hardware
 python benchmark/measure.py
-# Tests processing speed on your hardware
 ```
+
+---
+
+## ⚖️ Legal Compliance
+
+**⚠️ YOU are responsible for copyright compliance!**
+
+### Safe Sources:
+- ✅ Your own videos
+- ✅ CC0/CC-BY licensed
+- ✅ Reddit with permission (use `reddit_fetcher.py`!)
+- ✅ Stock footage (keep receipts)
+
+### Prohibited:
+- ❌ TikTok reposts (violates ToS)
+- ❌ YouTube clips (needs permission)
+- ❌ Movie/TV content
+
+**Read**: [Legal Compliance Guide](docs/legal.md) before processing ANY content
+
+---
+
+## 📊 Performance
+
+**Tested on**: Intel Ultra 5 125H, 16GB RAM, Windows 11
+
+- **FAST mode**: ~30s/video → 60 videos/hour
+- **QUALITY mode**: ~90s/video → 15-20 videos/hour (with AI)
+
+Run your own benchmarks: `python benchmark/measure.py`
 
 ---
 
 ## 📚 Documentation
 
-- [Creator Mode Guide](docs/creator_mode.md) - Daily workflow
-- [Architecture](docs/architecture.md) - Technical details
+**For Creators**:
+- [Creator Mode](docs/creator_mode.md) - Daily workflow
+- [Legal Guide](docs/legal.md) - Copyright compliance
 - [Benchmarks](docs/benchmarks.md) - Performance testing
-- [Legal Compliance](docs/legal.md) - Copyright guide
+
+**For Developers**:
+- [Complete Guide](docs/complete_guide.md) - Technical deep-dive
+- [Architecture](docs/architecture.md) - System design
 - [Windows Deployment](docs/deployment_windows.md) - Docker tuning
 
 ---
 
-## ⚖️ Legal & Ethics
-
-**YOU are responsible for copyright compliance.**
-
-- ✅ Only process content you have rights to
-- ✅ Use Reddit fetcher to log permissions
-- ✅ Review videos before uploading
-- ✅ Start with "unlisted" privacy
-
-Read [Legal Compliance Guide](docs/legal.md) before processing ANY content.
-
----
-
-## 📊 Realistic Performance
-
-**Tested on**: Intel Ultra 5 125H, 16GB RAM, Windows 11
-
-- **FAST mode**: ~30s per video (60/hour realistic)
-- **QUALITY mode** (with AI): ~90s per video (15-20/hour)
-- **File size**: ~25MB per 20s video
-
-See [Benchmarks](docs/benchmarks.md) for detailed measurements.
-
----
-
-## 🔧 Configuration Modes
+## 🔧 Configuration
 
 ### MODE 1: FAST (Daily Production)
 ```env
@@ -155,14 +165,15 @@ ENABLE_AI_HOOKS=false
 ENABLE_YOUTUBE_UPLOAD=false
 CRF=20
 ```
-Best for: Bulk processing, quick turnaround
+→ Bulk processing, ~60 videos/hour
 
 ### MODE 2: QUALITY (Selective)
 ```env
 ENABLE_AI_HOOKS=true
 WHISPER_MODEL=tiny
+CRF=18
 ```
-Best for: High-quality content with captions
+→ Captions, ~15-20 videos/hour
 
 ### MODE 3: PUBLISH (Approved Only)
 ```env
@@ -170,15 +181,34 @@ DANGEROUS_AUTOMATION_I_UNDERSTAND=true
 ENABLE_YOUTUBE_UPLOAD=true
 YOUTUBE_PRIVACY=unlisted
 ```
-Best for: Final approved content
+→ Final reviewed content
 
 ---
 
-## 🆘 Support
+## 🆘 Troubleshooting
 
-- **Issues**: [GitHub Issues](https://github.com/chaitanya4545-ai/shorts-bot-v2/issues)
-- **Docs**: `/docs` folder
-- **Benchmarks**: Run `benchmark/measure.py`
+**Docker won't start?**
+- Ensure Docker Desktop running
+- Check WSL2 installed: `wsl --install`
+
+**Slow processing?**
+- Add D:\shorts-factory\ to antivirus exclusions
+- Check Docker allocated 6+ CPUs, 10+ GB RAM
+
+**File permission errors?**
+- Right-click shorts-factory → Properties → Security
+- Give your user Full Control
+
+**More**: [Complete Guide](docs/complete_guide.md) → Troubleshooting section
+
+---
+
+## 🌟 What's New in v2.2
+
+- 🎯 **Quality Checks**: Pre-flight analysis (brightness, motion, watermarks)
+- 🔍 **Flagged Videos Tool**: View quality-flagged content
+- 📊 **Enhanced Metadata**: Quality scores in tracking
+- 📖 **Reorganized Docs**: User vs Developer guides
 
 ---
 
@@ -186,17 +216,29 @@ Best for: Final approved content
 
 MIT License - See [LICENSE](LICENSE)
 
-**Disclaimer**: This tool is for legally compliant video processing only. You are responsible for copyright compliance and platform ToS adherence.
+**Disclaimer**: For legally compliant video processing only. You are responsible for copyright compliance.
 
 ---
 
-## 🌟 What's New in v2.1
+## 🔗 Links
 
-- 🛡️ **Safety locks**: DANGEROUS_AUTOMATION double-confirm
-- 📋 **Permission tracking**: Reddit fetcher with audit logs
-- 📊 **Honest benchmarks**: Measure on YOUR hardware
-- ✅ **Review workflow**: Approve before upload
-- 📚 **Creator Mode**: Daily routine guide
-- 🎯 **Realistic claims**: No marketing BS
+- **Repository**: https://github.com/chaitanya4545-ai/shorts-bot-v2
+- **Issues**: https://github.com/chaitanya4545-ai/shorts-bot-v2/issues
+- **Releases**: https://github.com/chaitanya4545-ai/shorts-bot-v2/releases
+
+---
 
 **Built for reality. Optimized for results. No bullshit.** 💪
+
+---
+
+<details>
+<summary>📦 Version History</summary>
+
+- **v2.2** (Dec 2025) - Quality checks + doc restructure
+- **v2.1.1** (Dec 2025) - Reddit audit tool + Windows troubleshooting
+- **v2.1** (Dec 2025) - Safety & honesty release
+- **v2.0** (Dec 2025) - Realistic Windows optimization
+- **v1.0** (Dec 2025) - Initial release
+
+</details>
